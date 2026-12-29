@@ -170,16 +170,27 @@ export function StorefrontApp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
       if (!res.ok) {
-        notify(data.error || "Order failed");
+        if (res.status === 404 && process.env.NEXT_PUBLIC_BASE_PATH) {
+          const demoCode = `DX-${Math.floor(100000 + Math.random() * 900000)}`;
+          setOrderMessage(`ORDER ${demoCode} CONFIRMED [DEMO] (${paymentMethod}) — ${formatMoney(grandTotal, state.cash.currency)}`);
+          setCart([]);
+          e.currentTarget.reset();
+          return;
+        }
+        const errData = await res.json().catch(() => ({}));
+        notify(errData.error || "Order failed");
         return;
       }
+      const data = await res.json();
       setOrderMessage(`ORDER ${data.orderCode} CONFIRMED (${paymentMethod}) — ${formatMoney(grandTotal, state.cash.currency)}`);
       setCart([]);
       e.currentTarget.reset();
     } catch {
-      notify("Order saved locally (offline demo)");
+      const demoCode = `DX-${Math.floor(100000 + Math.random() * 900000)}`;
+      setOrderMessage(`ORDER ${demoCode} CONFIRMED [DEMO] (${paymentMethod}) — ${formatMoney(grandTotal, state.cash.currency)}`);
+      setCart([]);
+      e.currentTarget.reset();
     }
   };
 
@@ -223,7 +234,7 @@ export function StorefrontApp() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/images/store-logo.jpg"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/store-logo.jpg`}
               alt={state.resources.storeName}
               className="h-9 w-9 border border-volt/50 object-cover"
             />
