@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiDixCZAR — Modern Lifestyle Store (Cash on Delivery)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar (editable in Admin CMS) -->
+  <div id="announcementBar" class="announcement"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLogo">
+        <span class="brand-badge">DC</span>
+        <span id="storeNameText" class="brand-name">DiDixCZAR</span>
+      </a>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search shoes, winter wear, kids, accessories..." aria-label="Search products" />
+      </div>
+
+      <div class="header-actions">
+        <button id="adminBtn" class="btn-outline" type="button">Manage Store</button>
+        <button id="cartBtn" class="btn-cart" type="button">
+          Cart <span id="cartCount" class="cart-pill">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (editable in Admin CMS) -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span id="heroBadge" class="hero-badge"></span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroSubtitle"></p>
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn-primary" id="heroCta">Shop Collection</a>
+          <button id="heroManageBtn" class="btn-ghost" type="button">Edit Cash, Products &amp; Resources</button>
+        </div>
+        <div class="trust-row">
+          <div><strong id="trustDhaka"></strong><span>Inside Dhaka</span></div>
+          <div><strong id="trustNation"></strong><span>Nationwide</span></div>
+          <div><strong id="trustCod">COD</strong><span>Pay at Doorstep</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img id="heroImage" src="" alt="DiDixCZAR Featured Collection" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter Bar -->
+  <section id="catalog" class="container section">
+    <div class="section-head">
+      <h2>Shop by Category</h2>
+      <div id="sortWrap">
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="categoryBar" class="category-bar"></div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <!-- Features Strip -->
+  <section class="features-strip">
+    <div class="container features-grid">
+      <div class="feat-card"><strong>Cash on Delivery</strong><p>Pay safely upon receiving your order nationwide.</p></div>
+      <div class="feat-card"><strong>Fast Dispatch</strong><p>1–2 days inside Dhaka, up to 4 business days outside.</p></div>
+      <div class="feat-card"><strong>Easy Exchange</strong><p>Hassle-free size or item exchange within 7 days.</p></div>
+      <div class="feat-card"><strong>Direct Support</strong><p id="supportLine"></p></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerStoreName">DiDixCZAR</strong>
+        <p id="footerTagline" class="muted"></p>
+      </div>
+      <div class="footer-links">
+        <span id="footerContact"></span>
+        <span id="footerYear"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart & COD Checkout Drawer -->
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <aside id="cartDrawer" class="drawer" hidden aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <h3>Your Cart &amp; Checkout</h3>
+      <button class="icon-btn" data-close="cartDrawer" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <label class="field">
+        <span>Delivery Zone</span>
+        <select id="deliveryZone"></select>
+      </label>
+      <label class="field">
+        <span>Payment Method</span>
+        <select id="paymentMethod"></select>
+      </label>
+      <div class="totals">
+        <div><span>Subtotal</span><strong id="cartSubtotal"></strong></div>
+        <div><span>Delivery</span><strong id="cartShipping"></strong></div>
+        <div class="grand"><span>Total Payable</span><strong id="cartTotal"></strong></div>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <input name="customerName" placeholder="Full Name" required />
+        <input name="phone" placeholder="Phone Number (01XXXXXXXXX)" required />
+        <input name="address" placeholder="Full Delivery Address" required />
+        <button type="submit" class="btn-primary full">Place Order</button>
+      </form>
+      <div id="orderConfirm" class="order-confirm" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Built-in Store Manager / Admin CMS Drawer -->
+  <aside id="adminDrawer" class="drawer drawer-wide" hidden aria-label="Store Manager CMS">
+    <div class="drawer-head">
+      <h3>DiDixCZAR — Store Manager (Live CMS)</h3>
+      <button class="icon-btn" data-close="adminDrawer" aria-label="Close store manager">&times;</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-atab="products">Products</button>
+      <button class="admin-tab" data-atab="categories">Product Types</button>
+      <button class="admin-tab" data-atab="cash">Cash &amp; Delivery</button>
+      <button class="admin-tab" data-atab="resources">Site Resources</button>
+    </div>
+    <div class="drawer-body">
+      <!-- Products Panel -->
+      <div id="atab-products" class="admin-panel active">
+        <form id="productForm" class="cms-form">
+          <input type="hidden" name="id" />
+          <div class="grid-2">
+            <label class="field"><span>Product Name</span><input name="name" required /></label>
+            <label class="field"><span>Category / Type</span><select name="category" id="cmsCategorySelect"></select></label>
+            <label class="field"><span>Sale Price</span><input name="price" type="number" step="1" min="0" required /></label>
+            <label class="field"><span>Old Price (optional)</span><input name="oldPrice" type="number" step="1" min="0" /></label>
+            <label class="field"><span>Stock</span><input name="stock" type="number" min="0" value="15" required /></label>
+            <label class="field"><span>Badge (e.g. HOT, NEW)</span><input name="badge" /></label>
+          </div>
+          <label class="field"><span>Image URL (optional — uses crisp fallback if blank)</span><input name="image" placeholder="https://..." /></label>
+          <label class="field"><span>Description</span><textarea name="description" rows="2"></textarea></label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save Product</button>
+            <button type="button" id="resetProdFormBtn" class="btn-outline">Clear</button>
+          </div>
+        </form>
+        <div id="cmsProductList" class="cms-list"></div>
+      </div>
+
+      <!-- Categories / Product Types Panel -->
+      <div id="atab-categories" class="admin-panel">
+        <form id="categoryForm" class="cms-form">
+          <div class="btn-row">
+            <input name="catName" placeholder="New product type (e.g. Watches, Bags)" required style="flex:1" />
+            <button type="submit" class="btn-primary">Add Type</button>
+          </div>
+        </form>
+        <div id="cmsCategoryList" class="cms-list"></div>
+      </div>
+
+      <!-- Cash / Pricing / Delivery Panel -->
+      <div id="atab-cash" class="admin-panel">
+        <form id="cashForm" class="cms-form">
+          <div class="grid-2">
+            <label class="field"><span>Currency Symbol</span><input name="currency" required /></label>
+            <label class="field"><span>Free Delivery Above</span><input name="freeShipThreshold" type="number" min="0" required /></label>
+            <label class="field"><span>Inside Dhaka Fee</span><input name="dhakaFee" type="number" min="0" required /></label>
+            <label class="field"><span>Outside Dhaka Fee</span><input name="outsideFee" type="number" min="0" required /></label>
+          </div>
+          <label class="field"><span>Payment Methods (comma-separated)</span><input name="paymentMethods" placeholder="Cash on Delivery, bKash, Nagad" required /></label>
+          <button type="submit" class="btn-primary">Save Cash &amp; Delivery Settings</button>
+        </form>
+      </div>
+
+      <!-- Site Resources Panel -->
+      <div id="atab-resources" class="admin-panel">
+        <form id="resourcesForm" class="cms-form">
+          <label class="field"><span>Store Name</span><input name="storeName" required /></label>
+          <label class="field"><span>Announcement Bar</span><input name="announcement" required /></label>
+          <label class="field"><span>Hero Badge</span><input name="heroBadge" required /></label>
+          <label class="field"><span>Hero Title</span><input name="heroTitle" required /></label>
+          <label class="field"><span>Hero Subtitle</span><textarea name="heroSubtitle" rows="2" required></textarea></label>
+          <label class="field"><span>Hero Image URL (optional)</span><input name="heroImage" placeholder="Leave blank for built-in vector art" /></label>
+          <label class="field"><span>Support / WhatsApp Text</span><input name="supportContact" required /></label>
+          <button type="submit" class="btn-primary">Save Resources</button>
+        </form>
+        <div class="cms-backup">
+          <h4>Backup / Restore Store Data (JSON)</h4>
+          <div class="btn-row">
+            <button type="button" id="exportJsonBtn" class="btn-outline">Export JSON</button>
+            <label class="btn-outline file-btn">Import JSON <input id="importJsonInput" type="file" accept=".json" hidden /></label>
+            <button type="button" id="factoryResetBtn" class="btn-danger">Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
