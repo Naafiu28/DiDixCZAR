@@ -1,28 +1,64 @@
-name: Next.js CI (TypeScript Build)
+name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  server:
+    name: Server, with a real PostgreSQL
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: didixczar
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      ADMIN_TOKEN: only-for-this-test-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+      - name: API tests in memory
+        run: |
+          npm start -- -p 3001 & npx --yes wait-on -t 30000 http-get://localhost:3001/api/health
+          API=http://localhost:3001 EXPECT_STORAGE=memory npm run test:api
+      - name: API tests on PostgreSQL
+        env:
+          DATABASE_URL: postgresql://postgres:secret@localhost:5432/didixczar
+        run: |
+          npm run db:setup
+          npm start -- -p 3002 & npx --yes wait-on -t 30000 http-get://localhost:3002/api/health
+          API=http://localhost:3002 EXPECT_STORAGE=postgresql npm run test:api
+
+  demo:
+    name: Live demo, in a real browser
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: TypeScript typecheck
-        run: npm run typecheck
-
-      - name: Next.js production build
-        run: npm run build
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          DEMO: "1"
+          BASE_PATH: /DiDixCZAR
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet playwright && mkdir site && cp -r out site/DiDixCZAR && python tests/browser.py site

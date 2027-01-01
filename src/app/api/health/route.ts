@@ -1,9 +1,14 @@
-import { NextResponse } from "next/server";
+import { backend } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json({
-    status: "ok",
-    service: "DiDixCZAR Node.js API",
-    database: process.env.DATABASE_URL ? "postgresql" : "in-memory-demo",
-  });
+  const store = backend();
+  try {
+    await store.load();
+    return Response.json({ status: "ok", storage: store.kind });
+  } catch (error) {
+    console.error(error);
+    return Response.json({ status: "down", storage: store.kind }, { status: 503 });
+  }
 }

@@ -1,0 +1,14 @@
+name: temp lock
+on: { push: { branches: [field-kit], paths: [".github/workflows/temp-lock.yml"] } }
+permissions: { contents: write }
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm install --no-audit --no-fund 2>&1 | tail -30 && npm ls --depth=0 && npm audit || true
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json && git commit -qm "Lock the packages" && git push

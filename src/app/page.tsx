@@ -1,5 +1,5 @@
-import { StorefrontApp } from "@/components/StorefrontApp";
+import { Home } from "@/components/home";
 
-export default function HomePage() {
-  return <StorefrontApp />;
+export default function Page() {
+  return <Home />;
 }

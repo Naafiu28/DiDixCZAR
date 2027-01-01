@@ -4,64 +4,92 @@ export interface Product {
   name: string;
   category: string;
   price: number;
-  discountPrice?: number;
+  salePrice?: number;
   stock: number;
   badge?: string;
   featured: boolean;
   description: string;
-  image: string;
-  popularity: number;
+  details: string[];
+  /** Empty when there is nothing to choose, as with a flask. */
+  sizes: string[];
+  /** Set on the eight studio products, which have 24 photographs to turn through. */
+  turns: boolean;
+  /** A picture address for products added in the manager. */
+  image?: string;
   createdAt: string;
 }
 
 export interface Campaign {
   id: string;
-  slug: string;
   title: string;
-  subtitle: string;
-  discountTag: string;
+  text: string;
+  category: string;
   endsAt: string;
-  accent: string;
-  active: boolean;
 }
 
-export interface ShowcaseItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  tag: string;
-  image: string;
-}
-
-export interface CashConfig {
+export interface Cash {
   currency: string;
   dhakaFee: number;
   outsideFee: number;
-  freeShipThreshold: number;
-  paymentMethods: string[];
+  freeFrom: number;
+  payments: string[];
 }
 
-export interface SiteResources {
+export interface Resources {
   storeName: string;
-  tagline: string;
+  headline: string;
+  intro: string;
   announcement: string;
-  heroBadge: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  whatsappText: string;
-  whatsappUrl: string;
+  /** Digits with country code. The WhatsApp button stays hidden while this is empty. */
+  whatsapp: string;
 }
 
-export interface StoreState {
-  resources: SiteResources;
-  cash: CashConfig;
+export interface Store {
+  resources: Resources;
+  cash: Cash;
   categories: string[];
   products: Product[];
   campaigns: Campaign[];
-  showcase: ShowcaseItem[];
+}
+
+export interface Finish {
+  knit: string;
+  tab: string;
 }
 
 export interface CartLine {
-  productId: string;
+  id: string;
+  size: string;
   quantity: number;
+  finish?: Finish;
+}
+
+export type Zone = "dhaka" | "outside";
+
+export interface OrderInput {
+  name: string;
+  phone: string;
+  address: string;
+  zone: Zone;
+  payment: string;
+  lines: CartLine[];
+}
+
+export interface OrderLine extends CartLine {
+  name: string;
+  price: number;
+}
+
+export interface Order {
+  code: string;
+  at: string;
+  name: string;
+  phone: string;
+  address: string;
+  zone: Zone;
+  payment: string;
+  lines: OrderLine[];
+  subtotal: number;
+  delivery: number;
+  total: number;
 }
