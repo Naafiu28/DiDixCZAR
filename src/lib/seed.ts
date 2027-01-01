@@ -21,7 +21,7 @@ export const SEED: Store = {
     { ...common, id: "prod-201", slug: "thermal-core-hoodie", name: "Thermal Core Hoodie", category: "Winter Corner", price: 2100, salePrice: 1650, stock: 25, featured: true, createdAt: "2026-12-22", sizes: ["S", "M", "L", "XL"],
       description: "Heavy brushed fleece for the ride home after sunset.", details: ["380 gsm brushed fleece", "Double-layer hood with drawcord", "Front pocket, ribbed cuffs and hem"] },
     { ...common, id: "prod-202", slug: "ridge-puffer-jacket", name: "Ridge Puffer Jacket", category: "Winter Corner", price: 3500, salePrice: 2890, stock: 9, badge: "Few left", featured: true, createdAt: "2026-12-15", sizes: ["M", "L", "XL"],
-      description: "A deep-filled jacket with a high collar and a bright lining.", details: ["Windproof ripstop shell", "Insulated chambers from collar to hem", "Storm cuffs"] },
+      description: "A deep-filled jacket with a high collar, for the back of a motorbike in January.", details: ["Windproof ripstop shell", "Insulated chambers from collar to hem", "Storm cuffs"] },
     { ...common, id: "prod-301", slug: "kids-soft-knit-set", name: "Kids Soft Knit Set", category: "Baby & Kids", price: 1450, salePrice: 1190, stock: 20, featured: false, createdAt: "2026-12-14", sizes: ["2-3 years", "4-5 years", "6-7 years"],
       description: "A striped top and trousers that survive a full day of running.", details: ["Soft organic cotton knit", "Two pieces, sold together", "Elastic waist"] },
     { ...common, id: "prod-302", slug: "cozy-baby-romper", name: "Cozy Baby Romper", category: "Baby & Kids", price: 890, stock: 30, featured: false, createdAt: "2026-12-10", sizes: ["0-3 months", "3-6 months", "6-12 months"],

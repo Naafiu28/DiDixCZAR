@@ -22,7 +22,7 @@ export function Hero() {
           <p className="mt-6 max-w-[40ch] text-xl">{store.resources.intro}</p>
           <Link href="/shop" className="link mt-5 inline-block text-lg font-semibold">See everything in the shop</Link>
         </div>
-        <Runner3D finish={finish} className="h-[clamp(290px,62vw,640px)] max-lg:-mx-4 lg:absolute lg:top-[2%] lg:right-[-3%] lg:h-[76%] lg:w-[68%]" />
+        <Runner3D finish={finish} className="h-[clamp(290px,78vw,640px)] max-lg:-mx-4 lg:absolute lg:top-[2%] lg:right-[-3%] lg:h-[76%] lg:w-[68%]" />
         {runner && (
           <div className="relative z-10 rounded-md bg-deep/92 p-6 lg:col-span-2 lg:flex lg:items-start lg:justify-between lg:gap-10 lg:p-7">
             <div className="mb-5 lg:mb-0"><h2 className="text-2xl"><Link href={`/p/${runner.slug}`} className="hover:underline">{runner.name}</Link></h2><Price product={runner} cash={store.cash} className="mt-1 text-lg" /></div>

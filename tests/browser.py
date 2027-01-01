@@ -55,9 +55,9 @@ def panels_close_every_way(new):
 def a_customer_buys_a_hoodie(new):
     g = new(390, 844); g.goto(HOME + "p/thermal-core-hoodie/")
     add(g); expect(g.get_by_role("alert").filter(has_text="Choose a size")).to_be_visible()
-    g.get_by_text("L", exact=True).click(); add(g); bag = g.get_by_role("dialog")
+    g.get_by_role("radio", name="L", exact=True).check(); add(g); bag = g.get_by_role("dialog")
     expect(bag.locator("[data-subtotal]")).to_have_text("৳1,650"); bag.get_by_role("link", name="Check out").click()
-    g.get_by_text("Outside Dhaka").click(); expect(g.locator("[data-total]")).to_have_text("৳1,780")
+    g.get_by_role("radio", name=re.compile("Outside Dhaka")).check(); expect(g.locator("[data-total]")).to_have_text("৳1,780")
     g.get_by_role("button", name="Place order").click(); expect(g.get_by_text("Enter the name the rider should ask for.")).to_be_visible()
     g.get_by_label("Name").fill("Tania Rahman"); g.get_by_label("Mobile number").fill("০১৭১২৩৪৫৬৭৮"); g.get_by_label("Address").fill("House 4, Zindabazar, Sylhet")
     g.get_by_role("button", name="Place order").click(); g.wait_for_url("**/orders/?new=*")
@@ -70,9 +70,9 @@ def the_manager_changes_the_store(new):
     g.get_by_label("Sale price").fill("9999"); save(); expect(g.get_by_role("status")).to_contain_text("must be lower than its price")
     g.get_by_label("Sale price").fill("2000"); g.get_by_role("button", name="Add a product").click(); g.get_by_label("Name").fill("Rain Cape"); g.get_by_label("Price", exact=True).fill("1250")
     tab("Types"); g.get_by_label("New type").fill("Rain gear"); g.get_by_role("button", name="Add type").click()
-    tab("Cash and delivery"); g.get_by_label("Delivery inside Dhaka").fill("95"); tab("Words"); g.get_by_label("Headline").fill("Ready for the monsoon")
+    tab("Cash and delivery"); g.get_by_label("Delivery inside Dhaka").fill("95"); tab("Words"); g.get_by_label("Headline on the home page").fill("Ready for the monsoon")
     save(); expect(g.get_by_role("status")).to_contain_text("Saved")
-    g.goto(HOME); expect(g.locator("h1")).to_have_text("Ready for the monsoon"); expect(g.get_by_text("৳95")).to_be_visible(); expect(g.get_by_text("৳2,000").first).to_be_visible()
+    g.goto(HOME); expect(g.locator("h1")).to_have_text("Ready for the monsoon"); expect(g.get_by_text("৳95", exact=True)).to_be_visible(); expect(g.get_by_text("৳2,000", exact=True).first).to_be_visible()
     g.goto(HOME + "shop/"); g.get_by_role("link", name="Rain Cape").last.click(); g.wait_for_url("**/item/?p=*"); expect(g.locator("h1")).to_have_text("Rain Cape")
     add(g); expect(g.get_by_role("dialog").locator("[data-subtotal]")).to_have_text("৳1,250")
 

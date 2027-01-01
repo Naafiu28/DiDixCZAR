@@ -109,7 +109,7 @@ export async function createRunner(canvas: HTMLCanvasElement, model: string, fin
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const room = Math.max(7.2, 10.6 / camera.aspect); // steps back on narrow screens so the pair always fits
+    const room = Math.max(6.7, 8.9 / camera.aspect); // steps back on narrow screens so the pair always fits
     camera.position.set(0, room * 0.2, room);
     camera.lookAt(0, 0.05, 0);
     camera.updateProjectionMatrix();
