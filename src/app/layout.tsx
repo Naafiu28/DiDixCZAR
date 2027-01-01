@@ -1,16 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { Shell } from "@/components/shell";
+import { asset } from "@/lib/asset";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "DiDixCZAR — Tactical Lifestyle Gear & Online Store",
-  description:
-    "Bangladesh Cash-on-Delivery lifestyle store built with Next.js, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui, Three.js, Node.js & PostgreSQL.",
-};
+const title = "DiDixCZAR: kit for crossing Dhaka";
+const description = "Shoes, winter layers, kids' knits and things to carry. Pick the colours of your runner in 3D and pay in cash when it arrives.";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body className="min-h-screen bg-obsidian text-bone antialiased">{children}</body>
-    </html>
-  );
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  title: { default: title, template: "%s | DiDixCZAR" },
+  description,
+  icons: { icon: asset("/icon.svg"), apple: asset("/apple-icon.png") },
+  openGraph: { title, description, images: [asset("/share.jpg")], type: "website" },
+  twitter: { card: "summary_large_image" },
+};
+export const viewport: Viewport = { themeColor: "#20241a" };
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <html lang="en"><body><Shell>{children}</Shell></body></html>;
 }

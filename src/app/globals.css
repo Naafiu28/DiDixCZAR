@@ -1,28 +1,69 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@font-face { font-family: Saira; src: url("./fonts/saira.woff2") format("woff2"); font-weight: 300 900; font-stretch: 75% 125%; font-display: swap; }
+
+/* Saira has no taka sign, so that one letter comes from Anek Bangla. */
+@font-face { font-family: Taka; src: url("./fonts/taka.woff2") format("woff2"); font-weight: 400 800; unicode-range: U+09F3; font-display: swap; }
+
+@theme {
+  --font-sans: Taka, Saira, ui-sans-serif, system-ui, sans-serif;
+  --color-olive: #4b5138;
+  --color-olive-dark: #3a402b;
+  --color-deep: #20241a;
+  --color-ink: #1a1d13;
+  --color-moss: #59614a;
+  --color-field: #dfe3d3;
+  --color-chalk: #f8f9f4;
+  --color-coyote: #b08d5f;
+  --color-sand: #cbb894;
+  --color-blaze: #ff5a1f;
+  --color-alarm: #a92b0a;
+}
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: #08090a;
-    color: #f4f2ee;
-  }
-  body {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
+  html { scroll-behavior: smooth; background: var(--color-deep); color: var(--color-ink); }
+  body { background: var(--color-field); font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+  button, label, select, summary { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-blaze); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+@layer components {
+  .wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: clamp(18px, 3.4vw, 48px); }
+
+  /* Nylon webbing with a zigzag bar tack every few centimetres, as on the front of a pack. */
+  .webbing { background: var(--nylon, var(--color-olive)) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22168%22 height=%2238%22%3E%3Cdefs%3E%3ClinearGradient id=%22s%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%23fff%22 stop-opacity=%22.2%22/%3E%3Cstop offset=%22.12%22 stop-color=%22%23fff%22 stop-opacity=%22.06%22/%3E%3Cstop offset=%22.86%22 stop-color=%22%23000%22 stop-opacity=%22.03%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 0H168V38H0z%22 fill=%22url(%23s)%22/%3E%3Cpath d=%22M0 2H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 5H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 8H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 11H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 14H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 17H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 20H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 23H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 26H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 29H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 32H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0 35H168%22 stroke=%22%23000%22 stroke-opacity=%22.11%22/%3E%3Cpath d=%22M0.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M4.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M8.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M12.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M16.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M20.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M24.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M28.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M32.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M36.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M40.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M44.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M48.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M52.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M56.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M60.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M64.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M68.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M72.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M76.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M80.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M84.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M88.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M92.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M96.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M100.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M104.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M108.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M112.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M116.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M120.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M124.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M128.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M132.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M136.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M140.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M144.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M148.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M152.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M156.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M160.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M164.5 0V38%22 stroke=%22%23fff%22 stroke-opacity=%22.045%22/%3E%3Cpath d=%22M85 3.0L78 5.1L85 7.2L78 9.3L85 11.4L78 13.5L85 15.6L78 17.7L85 19.8L78 21.9L85 24.0L78 26.1L85 28.2L78 30.3L85 32.4L78 34.5%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%22.5%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M84 3.0L77 5.1L84 7.2L77 9.3L84 11.4L77 13.5L84 15.6L77 17.7L84 19.8L77 21.9L84 24.0L77 26.1L84 28.2L77 30.3L84 32.4L77 34.5%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.2%22/%3E%3C/svg%3E") 0 0 / 168px 100%; box-shadow: 0 3px 5px rgb(0 0 0 / .25); }
+  .rig { background: var(--color-olive) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22168%22 height=%2296%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%23000%22 stop-opacity=%22.34%22/%3E%3Cstop offset=%22.1%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22s%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%23fff%22 stop-opacity=%22.16%22/%3E%3Cstop offset=%22.12%22 stop-color=%22%23fff%22 stop-opacity=%22.07%22/%3E%3Cstop offset=%22.88%22 stop-color=%22%23fff%22 stop-opacity=%22.04%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.22%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 0H168V44H0z%22 fill=%22%23000%22 fill-opacity=%22.13%22/%3E%3Cpath d=%22M0 90H168V96H0z%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M0 44H168V90H0z%22 fill=%22url(%23s)%22/%3E%3Cpath d=%22M0 46H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 49H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 52H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 55H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 58H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 61H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 64H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 67H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 70H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 73H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 76H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 79H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 82H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 85H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0 88H168%22 stroke=%22%23000%22 stroke-opacity=%22.10%22/%3E%3Cpath d=%22M0.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M4.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M8.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M12.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M16.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M20.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M24.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M28.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M32.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M36.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M40.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M44.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M48.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M52.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M56.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M60.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M64.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M68.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M72.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M76.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M80.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M84.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M88.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M92.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M96.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M100.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M104.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M108.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M112.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M116.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M120.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M124.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M128.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M132.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M136.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M140.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M144.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M148.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M152.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M156.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M160.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M164.5 44V90%22 stroke=%22%23fff%22 stroke-opacity=%22.035%22/%3E%3Cpath d=%22M85 48.0L78 50.1L85 52.2L78 54.3L85 56.4L78 58.5L85 60.6L78 62.7L85 64.8L78 66.9L85 69.0L78 71.1L85 73.2L78 75.3L85 77.4L78 79.5L85 81.6L78 83.7L85 85.8%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%22.5%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M84 48.0L77 50.1L84 52.2L77 54.3L84 56.4L77 58.5L84 60.6L77 62.7L84 64.8L77 66.9L84 69.0L77 71.1L84 73.2L77 75.3L84 77.4L77 79.5L84 81.6L77 83.7L84 85.8%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.17%22 stroke-width=%221%22/%3E%3C/svg%3E") 50% 0; }
+
+  /* A product hangs from the strap by two tabs, like a pouch. */
+  .pouch { position: relative; padding-top: 30px; }
+  .pouch::before { content: ""; position: absolute; z-index: 0; top: 0; left: -14px; right: -14px; height: 38px; }
+  .pouch-face { position: relative; z-index: 1; display: block; overflow: hidden; border-radius: 4px 4px 14px 14px; box-shadow: 0 10px 18px -8px rgb(26 29 19 / .5); }
+  .pouch-face::after { content: ""; position: absolute; inset: 9px; border: 2px dashed rgb(255 255 255 / .34); border-radius: 2px 2px 8px 8px; pointer-events: none; }
+  .pouch-tab { position: absolute; z-index: 2; top: -5px; width: 26px; height: 62px; border-radius: 3px; background: var(--tab, var(--color-olive-dark)); box-shadow: 0 2px 3px rgb(0 0 0 / .35); background-image: linear-gradient(transparent 47px, rgb(255 255 255 / .35) 47px 49px, transparent 49px 52px, rgb(255 255 255 / .35) 52px 54px, transparent 54px), repeating-linear-gradient(0deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 4px); }
+
+  /* An embroidered patch: the edge is overlocked thread. */
+  .patch { padding: 8px; border-radius: 10px; background: repeating-linear-gradient(118deg, var(--thread, var(--color-deep)) 0 2px, color-mix(in srgb, var(--thread, var(--color-deep)) 74%, white) 2px 4px); }
+  .patch > * { border-radius: 4px; }
+
+  /* A swing tag with a punched hole. */
+  .tag { -webkit-mask: radial-gradient(circle 9px at 34px 34px, #0000 96%, #000) ; mask: radial-gradient(circle 9px at 34px 34px, #0000 96%, #000); clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px); }
+
+  .panel { background: var(--color-chalk); border-radius: 6px; }
+  .stitched { position: relative; }
+  .stitched::after { content: ""; position: absolute; inset: 7px; border: 2px dashed rgb(26 29 19 / .2); border-radius: 3px; pointer-events: none; }
+
+  .swatch { position: relative; width: 44px; height: 44px; border-radius: 4px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25); background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / .12) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(255 255 255 / .1) 0 1px, transparent 1px 3px); }
+  input:checked + .swatch { outline: 3px solid var(--color-chalk); outline-offset: 2px; }
+  input:focus-visible + .swatch { outline: 3px solid var(--color-blaze); outline-offset: 2px; }
+
+  .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .link:hover { text-decoration-color: var(--color-blaze); }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
+@keyframes fade { from { opacity: 0; } }
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

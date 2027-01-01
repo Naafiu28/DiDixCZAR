@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "DiDixCZAR, an online store with a 3D shoe you can recolour"
+version: 3.0.0
+date-released: 2027-01-01
+authors:
+  - alias: Naafiu28
+license: MIT
+repository-code: "https://github.com/Naafiu28/DiDixCZAR"
+keywords: [nextjs, typescript, tailwindcss, threejs, postgresql, ecommerce, bangladesh]
