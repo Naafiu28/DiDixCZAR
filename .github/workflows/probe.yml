@@ -1,0 +1,10 @@
+name: probe
+on: { push: { branches: [field-kit] } }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for p in next react framer-motion motion three @types/three tailwindcss typescript lucide-react pg @types/pg class-variance-authority tailwind-merge clsx @types/node @types/react @types/react-dom autoprefixer postcss @radix-ui/react-dialog; do echo "VER $p $(npm view $p dist-tags.latest) node:$(npm view $p engines.node 2>/dev/null)"; done
+          npm view next dist-tags --json | head -30
+          echo "VER next15 $(npm view next@15 version --json | tail -2 | head -1)"; node -v
