@@ -1,0 +1,38 @@
+name: temp shoot
+on:
+  push:
+    branches: [field-kit]
+    paths: [".github/workflows/temp-shoot.yml"]
+permissions:
+  contents: write
+jobs:
+  shoot:
+    strategy: { fail-fast: false, matrix: { product: [prod-101, prod-102, prod-201, prod-202, prod-301, prod-302, prod-401, prod-402] } }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: Naafiu28/DeshThread, ref: studio-framing }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install --quiet numpy scipy matplotlib pillow opencv-python-headless
+      - working-directory: studio
+        run: |
+          g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -o sim sim.cpp
+          g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -o trace trace.cpp
+      - run: python studio/studio.py shots "${{ matrix.product }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.product }}", path: "shots/${{ matrix.product }}/*.webp" }
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  collect:
+    needs: shoot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: public/products }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/products && git commit -qm "Product photographs" && git push
